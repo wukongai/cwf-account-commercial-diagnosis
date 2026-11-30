@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "core_version": "1.0",
+  "core_fields": [
+    "account_goal",
+    "user_value",
+    "personal_basis",
+    "sector_type",
+    "content_expression",
+    "business_handoff"
+  ],
+  "input_types": [
+    "user_context",
+    "audience_signals",
+    "peer_samples",
+    "own_samples",
+    "native_metrics",
+    "profile_surface",
+    "delivery_context"
+  ],
+  "methods": [
+    {
+      "id": "audience-needs",
+      "version": "0.1.0",
+      "purpose": "区分用户任务、价值和受众角色",
+      "entries": [
+        "blank",
+        "existing"
+      ],
+      "requires": [
+        "user_context",
+        "audience_signals"
+      ],
+      "targets": [
+        "user_value"
+      ],
+      "document": "references/methods/audience-needs.md",
+      "output": "finding",
+      "maturity": "candidate",
+      "conflict_rule": "core_decides"
+    },
+    {
+      "id": "peer-fit",
+      "version": "0.1.0",
+      "purpose": "研究参考账号机制与执行条件",
+      "entries": [
+        "blank",
+        "existing"
+      ],
+      "requires": [
+        "user_context",
+        "peer_samples"
+      ],
+      "targets": [
+        "personal_basis",
+        "sector_type",
+        "business_handoff"
+      ],
+      "document": "references/methods/peer-fit.md",
+      "output": "finding",
+      "maturity": "candidate",
+      "conflict_rule": "core_decides"
+    },
+    {
+      "id": "content-fit",
+      "version": "0.1.0",
+      "purpose": "检查主题、形式与可持续供给",
+      "entries": [
+        "blank",
+        "existing"
+      ],
+      "requires": [
+        "user_context",
+        "own_samples"
+      ],
+      "targets": [
+        "personal_basis",
+        "content_expression"
+      ],
+      "document": "references/methods/content-fit.md",
+      "output": "finding",
+      "maturity": "candidate",
+      "conflict_rule": "core_decides"
+    },
+    {
+      "id": "performance-review",
+      "version": "0.1.0",
+      "purpose": "将可比历史表现对照当前目标",
+      "entries": [
+        "existing"
+      ],
+      "requires": [
+        "user_context",
+        "own_samples",
+        "native_metrics"
+      ],
+      "targets": [
+        "account_goal",
+        "user_value",
+        "content_expression",
+        "business_handoff"
+      ],
+      "document": "references/methods/performance-review.md",
+      "output": "finding",
+      "maturity": "candidate",
+      "conflict_rule": "core_decides"
+    },
+    {
+      "id": "profile-path",
+      "version": "0.1.0",
+      "purpose": "核对主页承诺到目标行动的可见路径",
+      "entries": [
+        "blank",
+        "existing"
+      ],
+      "requires": [
+        "user_context",
+        "profile_surface"
+      ],
+      "targets": [
+        "sector_type",
+        "business_handoff"
+      ],
+      "document": "references/methods/profile-path.md",
+      "output": "finding",
+      "maturity": "candidate",
+      "conflict_rule": "core_decides"
+    },
+    {
+      "id": "delivery-feasibility",
+      "version": "0.2.0",
+      "purpose": "分析价值承诺、路径断点、经营约束及商业验证证据",
+      "entries": [
+        "blank",
+        "existing"
+      ],
+      "requires": [
+        "user_context",
+        "delivery_context"
+      ],
+      "targets": [
+        "account_goal",
+        "user_value",
+        "personal_basis",
+        "business_handoff"
+      ],
+      "document": "references/methods/delivery-feasibility.md",
+      "output": "finding",
+      "maturity": "candidate",
+      "conflict_rule": "core_decides"
+    }
+  ]
+}

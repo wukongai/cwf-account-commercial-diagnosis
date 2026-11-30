@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "tests": [
+    {
+      "id": "method-registry-validation",
+      "script": "scripts/validate_methods.py",
+      "expected_exit": 0,
+      "stdout_contains": ["passed", "not_executed"],
+      "timeout_seconds": 10
+    },
+    {
+      "id": "method-interface-regression",
+      "script": "tests/test_methods.py",
+      "expected_exit": 0,
+      "timeout_seconds": 20
+    },
+    {
+      "id": "contract-regression",
+      "script": "tests/test_contract.py",
+      "expected_exit": 0,
+      "stdout_contains": [
+        "OK"
+      ],
+      "timeout_seconds": 10
+    }
+  ]
+}

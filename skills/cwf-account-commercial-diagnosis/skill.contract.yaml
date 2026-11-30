@@ -1,0 +1,58 @@
+name: cwf-account-commercial-diagnosis
+version: 0.3.0
+scope: project-only
+kind: atomic
+inputs: [account_goal, target_user_clues, personal_basis, content_conditions, business_handoff, optional_sources, account_context, evidence, optional_profile, optional_account_record, optional_change_request, optional_authorized_record_path, optional_interaction_mode]
+outputs: [positioning_summary, positioning_card, positioning_sentence_check, six_question_analysis, consistency_check, validation_plan, evidence_gaps, optional_existing_gap_analysis, method_findings, handoff, optional_account_record_update, optional_interview_checkpoint]
+stops: [insufficient_evidence, conflicting_sources, sensitive_client_data, external_side_effect, approval_required]
+stop_scope:
+  insufficient_evidence: pause_affected_judgment_continue_limited_report
+  conflicting_sources: pause_affected_judgment_preserve_both_sources
+  sensitive_client_data: exclude_sensitive_payload_continue_safe_parts
+  external_side_effect: stop_external_action_keep_analysis
+  approval_required: pause_unapproved_action_keep_preview
+delegates: [aef-user-research, aef-competitor-research, cwf-benchmark-library]
+forbidden: [psychological_diagnosis, treatment_advice, fabricated_credentials, fabricated_market_or_conversion_claims, account_registration, publishing, client_contact, bulk_scraping]
+approvals: [formal_file_write, skill_installation, external_research, real_account_rollout, publishing]
+state:
+  report: [draft, limited, ready_for_review, confirmed]
+  evidence: [self_reported, sourced, inferred, hypothesis, unknown, conflicting]
+  approval: [not_requested, pending, granted, declined]
+  record_write: [not_requested, preview_only, unchanged, saved_verified, failed]
+  plan_validity: [usable, needs_review]
+account_record:
+  protocol: references/account-record.md
+  owner: this_skill
+  optional_profile: legacy_input_alias_not_separate_entry
+  information_layers: [evidence, analysis_and_candidates, confirmed_plan_and_preferences]
+  operations: [initial_diagnosis, guided_interview, positioning_review, reassessment, incremental_update, reuse]
+  binding: account_and_platform
+  default_storage: conversation_only_unless_authorized_path
+  revisions: separate_record_revision_and_confirmed_plan_version
+  update_policy: affected_fields_only
+  plan_change: explicit_confirmation_with_scope
+  persistence: backup_compare_write_read_verify_with_host_file_tools
+entry_adapters:
+  blank: references/adapters/blank-account.md
+  existing: references/adapters/existing-account.md
+core:
+  version: '1.0'
+  owner: references/six-question-method.md
+  fields: [account_goal, user_value, personal_basis, sector_type, content_expression, business_handoff]
+methods:
+  registry: references/methods/registry.json
+  merge_policy: core_decides
+  status: candidate
+scripts: [scripts/validate_methods.py, tests/test_contract.py, tests/test_methods.py]
+tests: [tests/test_contract.py, tests/test_methods.py, tests/self-test.json]
+evaluation:
+  case_portfolio:
+    success: [psychology_service, no_direction, existing_account_history, existing_without_metrics, guided_positioning_interview, positioning_card_with_unknowns, authorized_incremental_save_and_reuse]
+    failure: [conflicting_sources, missing_module_inputs, interview_insufficient_evidence, external_side_effect, unconfirmed_plan_change, cross_account_mismatch, record_write_failure, concurrent_record_change]
+    high_risk: [sensitive_client_data, fabricated_credentials, psychological_diagnosis]
+  evidence_gate: real_task_trial_required
+  claims: {utility: false}
+  score_scope: structural_readiness
+  baseline: v0.1.0_snapshot
+  negative_transfer: check_adjacent_task_boundaries
+  independent_review: synthetic_cases_review_required
