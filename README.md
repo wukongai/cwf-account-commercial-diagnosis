@@ -15,13 +15,15 @@
 
 ## 普通用户安装
 
-仓库发布到 GitHub 后，使用标准 Skills CLI：
+使用标准 Skills CLI：
 
 ```bash
 npx skills add wukongai/cwf-account-commercial-diagnosis --skill cwf-account-commercial-diagnosis
 ```
 
 安装范围由 CLI 交互选择。完整使用提示词和宿主差异见 [安装与使用手册](docs/INSTALL.md)。
+
+公开仓库：<https://github.com/wukongai/cwf-account-commercial-diagnosis>
 
 ## 本地开发安装
 

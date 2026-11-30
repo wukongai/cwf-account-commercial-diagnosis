@@ -8,7 +8,7 @@
 
 ### 普通用户
 
-仓库公开发布后，在终端执行：
+在终端执行：
 
 ```bash
 npx skills add wukongai/cwf-account-commercial-diagnosis --skill cwf-account-commercial-diagnosis
